@@ -32,7 +32,11 @@ This will automatically configure the MCP server in your Cursor settings. After 
 
 ### Install Using npx
 
-Add the following config to your mcp.json.
+Make sure your MCP client can run both `npx` and `git`. The server uses Git to
+download the PipeCD documentation at startup.
+
+Add the following entry to `mcp.json`. If you already have an `mcpServers` object,
+add `pipe-cd.docs-mcp-server` inside it alongside your other servers.
 
 ```json
 {
@@ -42,7 +46,7 @@ Add the following config to your mcp.json.
       "command": "npx",
       "args": [
         "@pipe-cd/docs-mcp-server@latest"
-      ], 
+      ]
     }
   }
 }
